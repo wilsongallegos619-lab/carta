@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💛 21 de Marzo - Flores Amarillas para Ti 💛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff2d7 100%);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fondo de flores amarillas decorativas */
+        .flower-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            animation: float-flower 15s linear infinite;
+        }
+
+        @keyframes float-flower {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Estilo de carta cerrada - MEJORADO */
+        .carta-cerrada {
+            background: #fffaf0;
+            background-image: radial-gradient(circle at 30% 40%, #fff3d6 0%, #ffe9c4 100%);
+            border-radius: 25px 25px 25px 25px;
+            padding: 0;
+            box-shadow: 0 30px 50px rgba(255, 215, 0, 0.2), 
+                        0 0 0 3px #ffd700, 
+                        0 0 0 8px #ffeb99,
+                        0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #ffd700;
+        }
+
+        .carta-cerrada:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 40px 70px rgba(255, 215, 0, 0.3), 
+                        0 0 0 3px #ffd700, 
+                        0 0 0 8px #ffe066,
+                        0 25px 45px rgba(0,0,0,0.15);
+        }
+
+        /* Solapa de la carta mejorada */
+        .solapa {
+            background: #ffd700;
+            height: 90px;
+            width: 100%;
+            position: relative;
+            border-bottom: 3px solid #ffb347;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .solapa::before {
+            content: '';
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 220px solid transparent;
+            border-right: 220px solid transparent;
+            border-bottom: 90px solid #ffd700;
+            z-index: 2;
+            filter: drop-shadow(0 -5px 5px rgba(0,0,0,0.1));
+        }
+
+        .solapa::after {
+            content: '';
+            position: absolute;
+            top: -43px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 218px solid transparent;
+            border-right: 218px solid transparent;
+            border-bottom: 88px solid #fffaf0;
+            z-index: 3;
+        }
+
+        /* Cuerpo de la carta */
+        .cuerpo-carta {
+            padding: 40px 30px 30px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flor-decorativa {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .flor-decorativa span {
+            font-size: 2.5em;
+            animation: bounce-flower 2s infinite;
+            display: inline-block;
+        }
+
+        .flor-decorativa span:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        .flor-decorativa span:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        .flor-decorativa span:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+        .flor-decorativa span:nth-child(5) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes bounce-flower {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cuerpo-carta h1 {
+            font-size: 2.8em;
+            color: #c47e3a;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #ffd700, 4px 4px 0 rgba(255, 215, 0, 0.3);
+            font-family: 'Brush Script MT', 'Segoe Script', cursive;
+            line-height: 1.3;
+        }
+
+        .mensaje-preview {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 60px 60px 60px 60px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #b95b1d;
+            border: 3px dashed #ffd700;
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.2);
+            font-size: 1.2em;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .flor-icon-grande {
+            font-size: 5em;
+            animation: latido-flor 2s ease-in-out infinite;
+            margin: 10px 0;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px #ffd700);
+        }
+
+        @keyframes latido-flor {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            35% { transform: scale(1.2) rotate(-5deg); }
+        }
+
+        .sello-flor {
+            background: #ffd700;
+            color: #c47e3a;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            border: 4px solid #fffaf0;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+            transform: rotate(15deg);
+            transition: transform 0.3s;
+        }
+
+        .carta-cerrada:hover .sello-flor {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        .open-btn-carta {
+            background: #ffd700;
+            color: #b95b1d;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.4em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+            border: 3px solid #fffaf0;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .open-btn-carta::before {
+            content: '🌼';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: left 0.3s;
+        }
+
+        .open-btn-carta::after {
+            content: '🌻';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: right 0.3s;
+        }
+
+        .open-btn-carta:hover::before {
+            left: 10px;
+        }
+
+        .open-btn-carta:hover::after {
+            right: 10px;
+        }
+
+        .open-btn-carta:hover {
+            background: #ffed4d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.6);
+            padding: 18px 55px;
+        }
+
+        /* Estilo de carta abierta - MEJORADO */
+        .carta-abierta {
+            background: white;
+            background-image: linear-gradient(145deg, #fffdf7 0%, #fff9f0 100%);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1), 0 0 0 3px #ffd700, 0 0 0 8px #fff3cd;
+            position: relative;
+            display: none;
+            animation: desplegar 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #ffd700;
+        }
+
+        .carta-abierta.show {
+            display: block;
+        }
+
+        .carta-abierta::before {
+            content: '🌼🌻🌼';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5em;
+            background: #fff9f0;
+            padding: 0 20px;
+            border-radius: 50px;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+        }
+
+        .carta-abierta::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+            opacity: 0.2;
+            border-radius: 50%;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px dashed #ffd700;
+            padding-bottom: 20px;
+            position: relative;
+        }
+
+        .letter-header h2 {
+            color: #b95b1d;
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 2px 2px 0 #ffd700;
+        }
+
+        .letter-header .date {
+            color: #c47e3a;
+            font-style: italic;
+            font-size: 1.2em;
+            background: #fff3cd;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 30px;
+            border: 2px solid #ffd700;
+        }
+
+        .letter-body {
+            font-size: 1.2em;
+            line-height: 1.9;
+            color: #5a3e2b;
+            margin-bottom: 30px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .letter-body p {
+            margin-bottom: 25px;
+            text-indent: 40px;
+            position: relative;
+        }
+
+        .letter-body p:first-child::first-letter {
+            font-size: 3em;
+            color: #ffd700;
+            font-family: 'Brush Script MT', cursive;
+            margin-right: 5px;
+            float: left;
+            line-height: 1;
+            text-shadow: 2px 2px 2px rgba(0,0,0,0.1);
+        }
+
+        .mensaje-flores {
+            background: #fff9e6;
+            padding: 30px;
+            border-radius: 30px 30px 30px 0;
+            margin: 30px 0;
+            border-left: 8px solid #ffd700;
+            border-bottom: 8px solid #ffd700;
+            font-style: italic;
+            font-size: 1.3em;
+            color: #b95b1d;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+
+        .mensaje-flores::before {
+            content: '🌻';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 3em;
+            transform: rotate(-15deg);
+        }
+
+        .mensaje-flores::after {
+            content: '🌼';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 3em;
+            transform: rotate(15deg);
+        }
+
+        .flores-separador {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            font-size: 2em;
+        }
+
+        .firma {
+            text-align: right;
+            font-size: 2em;
+            color: #b95b1d;
+            margin-top: 40px;
+            font-family: 'Brush Script MT', cursive;
+            border-top: 3px dashed #ffd700;
+            padding-top: 25px;
+            position: relative;
+        }
+
+        .firma img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .floating-flowers {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flower-particle {
+            position: absolute;
+            font-size: 25px;
+            color: #ffd700;
+            animation: fall-flower linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall-flower {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .btn-cerrar {
+            background: #ffd700;
+            color: #b95b1d;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-cerrar:hover {
+            background: #ffed4d;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            .cuerpo-carta h1 {
+                font-size: 2.2em;
+            }
+            
+            .solapa::before, .solapa::after {
+                border-left-width: 150px;
+                border-right-width: 150px;
+            }
+            
+            .carta-abierta {
+                padding: 30px;
+            }
+            
+            .letter-header h2 {
+                font-size: 2.2em;
+            }
+            
+            .firma {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo de flores animadas -->
+    <div class="floating-flowers" id="floatingFlowers"></div>
+    
+    <!-- Flores decorativas fijas -->
+    <div class="flower-bg">
+        <div class="flower" style="top: 10%; left: 5%;">🌻</div>
+        <div class="flower" style="top: 30%; right: 5%;">🌼</div>
+        <div class="flower" style="bottom: 20%; left: 10%;">🌻</div>
+        <div class="flower" style="bottom: 40%; right: 15%;">🌼</div>
+    </div>
+
+    <div class="container">
+        <!-- CARTA CERRADA (INICIAL) -->
+        <div class="carta-cerrada" id="cartaCerrada">
+            <div class="solapa"></div>
+            <div class="cuerpo-carta">
+                <div class="flor-decorativa">
+                    <span>🌼</span>
+                    <span>🌻</span>
+                    <span>🌼</span>
+                    <span>🌻</span>
+                    <span>🌼</span>
+                </div>
+                
+                <div class="flor-icon-grande">🌻</div>
+                
+                <h1>Hodiii Amor ❤️<br>🌼 Flores Amarillas 🌼</h1>
+                
+                <div class="mensaje-preview">
+                    "Una carta especial te espera... 
+                    💛 Como las flores amarillas de marzo 💛"
+                </div>
+                
+                <button class="open-btn-carta" onclick="abrirCarta()">
+                    Abrir Mensaje 💌
+                </button>
+                
+                <div class="sello-flor">
+                    🌻
+                </div>
+            </div>
+        </div>
+
+        <!-- CARTA ABIERTA (CONTENIDO MEJORADO PARA EL 21 DE MARZO) -->
+        <div class="carta-abierta" id="cartaAbierta">
+            <div class="letter-header">
+                <h2>Para mi Hodi Amor 💛</h2>
+                <div class="date">21 de Marzo - Día de las Flores Amarillas</div>
+            </div>
+            
+            <div class="letter-body">
+                <p>
+                    <strong>Mi hermosa Hodi... 🌻</strong>
+                </p>
+                
+                <p>
+                    Hoy, 21 de marzo, mientras la primavera pinta el mundo de colores, 
+                    no hay flor más radiante y hermosa que tú. Dicen que las flores amarillas 
+                    simbolizan la alegría, la amistad y el amor eterno, y al mirarte 
+                    entiendo por qué: tú eres todo eso y más.
+                </p>
+                
+                <p>
+                    En este día especial, donde los campos se visten de amarillo, 
+                    yo solo puedo pensar en lo afortunado que soy por tenerte en mi vida. 
+                    Eres como un girasol que siempre busca la luz, iluminando cada rincón 
+                    de mi existencia con tu sonrisa cálida y tu corazón bondadoso.
+                </p>
+
+                <div class="mensaje-flores">
+                    "Si pudiera regalarte todas las flores amarillas del mundo, 
+                    lo haría sin dudarlo. Pero más que flores, quiero regalarte 
+                    mi amor, mi tiempo y mi vida entera. 
+                    💛 Eres mi primavera favorita 💛"
+                </div>
+
+                <p>
+                    Que este 21 de marzo sea el primero de muchos que celebremos juntos. 
+                    Quiero verte florecer cada día a mi lado, quiero ser testigo de todos 
+                    tus sueños y logros, y quiero seguir enamorándome de ti 
+                    como hoy, como siempre, como por toda la eternidad.
+                </p>
+
+                <div class="flores-separador">
+                    <span>🌼</span>
+                    <span>🌻</span>
+                    <span>🌼</span>
+                    <span>🌻</span>
+                    <span>🌼</span>
+                </div>
+
+                <p>
+                    Acepta estas flores amarillas virtuales como promesa de que 
+                    las flores reales llegarán muy pronto. Pero sobre todo, acepta 
+                    este corazón que late solo por ti y estas palabras que nacen 
+                    del amor más puro y sincero.
+                </p>
+                
+                <p style="text-align: center; font-size: 1.3em; color: #b95b1d;">
+                    ¡Feliz Día de las Flores Amarillas, mi amor! 🌻💛
+                </p>
+            </div>
+
+            <div class="firma">
+                Con todo mi corazón y un ramo de flores amarillas,<br>
+                [Tu nombre] 💛🌻
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-cerrar" onclick="cerrarCarta()">
+                    Cerrar Carta 🌼
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear flores flotantes
+        function crearFlor() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower-particle');
+            flower.innerHTML = ['🌼', '🌻', '🌸', '🌷', '🌹'][Math.floor(Math.random() * 5)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 4 + 3 + 's';
+            flower.style.fontSize = Math.random() * 25 + 20 + 'px';
+            flower.style.opacity = Math.random() * 0.4 + 0.2;
+            flower.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            document.getElementById('floatingFlowers').appendChild(flower);
+            
+            setTimeout(() => {
+                flower.remove();
+            }, 7000);
+        }
+
+        setInterval(crearFlor, 300);
+
+        // Funciones para abrir y cerrar la carta
+        function abrirCarta() {
+            const cartaCerrada = document.getElementById('cartaCerrada');
+            const cartaAbierta = document.getElementById('cartaAbierta');
+            
+            cartaCerrada.style.display = 'none';
+            cartaAbierta.classList.add('show');
+            
+            // Crear explosión de flores
+            for (let i = 0; i < 40; i++) {
+                setTimeout(crearFlor, i * 50);
+            }
+            
+            // Mensaje en consola
+            console.log('%c🌻 21 DE MARZO - FLORES AMARILLAS PARA MI HODI 🌻', 'background: #ffd700; color: #b95b1d; font-size: 16px; padding: 8px; font-weight: bold;');
+            console.log('%c💛 Te amo más que a todas las flores del mundo 💛', 'color: #c47e3a; font-size: 14px;');
+        }
+
+        function cerrarCarta() {
+            const cartaCerrada = document.getElementById('cartaCerrada');
+            const cartaAbierta = document.getElementById('cartaAbierta');
+            
+            cartaCerrada.style.display = 'flex';
+            cartaAbierta.classList.remove('show');
+            
+            // Crear algunas flores al cerrar
+            for (let i = 0; i < 15; i++) {
+                setTimeout(crearFlor, i * 70);
+            }
+        }
+
+        // Personalizar la carta
+        window.onload = function() {
+            // Cambia estos nombres por los tuyos
+            const nombreDestinatario = "Hodi Amor";
+            const nombreRemitente = "Tu Amor"; // Cambia por tu nombre
+            
+            // Actualizar textos
+            document.querySelector('.cuerpo-carta h1').innerHTML = 
+                `${nombreDestinatario} ❤️<br>🌼 Flores Amarillas 🌼`;
+            
+            document.querySelector('.letter-header h2').innerHTML = 
+                `Para mi ${nombreDestinatario} 💛`;
+            
+            document.querySelector('.firma').innerHTML = 
+                `Con todo mi corazón y un ramo de flores amarillas,<br>${nombreRemitente} 💛🌻`;
+        };
+
+        // Animaciones adicionales
+        document.getElementById('cartaCerrada').addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.02) translateY(-8px)';
+        });
+        
+        document.getElementById('cartaCerrada').addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1) translateY(0)';
+        });
+
+        // Efecto de brillo en las flores
+        setInterval(() => {
+            const flores = document.querySelectorAll('.flor-decorativa span');
+            flores.forEach(flor => {
+                flor.style.textShadow = '0 0 15px #ffd700';
+                setTimeout(() => {
+                    flor.style.textShadow = 'none';
+                }, 300);
+            });
+        }, 2000);
+    </script>
+</body>
+</html>
